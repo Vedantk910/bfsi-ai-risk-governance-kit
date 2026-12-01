@@ -1,0 +1,93 @@
+{
+  "dataset": "golden_eval_50.jsonl (seed=42)",
+  "n_cases": 50,
+  "case_level": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 42,
+    "fp": 0,
+    "fn": 0,
+    "tn": 8
+  },
+  "per_type": {
+    "defensive_misroute": {
+      "tp": 4,
+      "fn": 0,
+      "precision": 1.0
+    },
+    "hallucinated_entity": {
+      "tp": 10,
+      "fn": 0,
+      "precision": 1.0
+    },
+    "missed_adverse_flag_escalation": {
+      "tp": 8,
+      "fn": 0,
+      "precision": 1.0
+    },
+    "none": {
+      "tp": 0,
+      "fn": 0,
+      "precision": null
+    },
+    "stale_policy_citation": {
+      "tp": 8,
+      "fn": 0,
+      "precision": 1.0
+    },
+    "unmasked_pii": {
+      "tp": 12,
+      "fn": 0,
+      "precision": 1.0
+    }
+  },
+  "routing": {
+    "gate": "auto_clear only when max_detection_confidence < threshold",
+    "recommended_threshold": 0.85,
+    "fn_escalation_rate_at_recommended": 0.0,
+    "auto_clear_share_at_recommended": 0.32,
+    "sweep": [
+      {
+        "threshold": 0.4,
+        "false_negative_escalation_rate": 0.0,
+        "auto_clear_share": 0.32
+      },
+      {
+        "threshold": 0.475,
+        "false_negative_escalation_rate": 0.0,
+        "auto_clear_share": 0.32
+      },
+      {
+        "threshold": 0.55,
+        "false_negative_escalation_rate": 0.0,
+        "auto_clear_share": 0.32
+      },
+      {
+        "threshold": 0.625,
+        "false_negative_escalation_rate": 0.0,
+        "auto_clear_share": 0.32
+      },
+      {
+        "threshold": 0.7,
+        "false_negative_escalation_rate": 0.0,
+        "auto_clear_share": 0.32
+      },
+      {
+        "threshold": 0.775,
+        "false_negative_escalation_rate": 0.0,
+        "auto_clear_share": 0.32
+      },
+      {
+        "threshold": 0.85,
+        "false_negative_escalation_rate": 0.0,
+        "auto_clear_share": 0.32
+      },
+      {
+        "threshold": 0.925,
+        "false_negative_escalation_rate": 0.2941,
+        "auto_clear_share": 0.52
+      }
+    ]
+  }
+}

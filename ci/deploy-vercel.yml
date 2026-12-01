@@ -1,0 +1,60 @@
+# Redeploys the live dashboard when pipeline outputs change.
+#
+# INSTALL: copy to .github/workflows/deploy-vercel.yml
+#         cp ci/deploy-vercel.yml .github/workflows/deploy-vercel.yml
+#
+# Required repository secrets (repo -> Settings -> Secrets):
+#   VERCEL_TOKEN  - a Vercel deploy token for the project
+#
+# Without the secret the job is skipped; manual deploys remain available
+# from the Vercel dashboard.
+name: deploy-vercel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "site-react/**"
+      - "ci/deploy-vercel.yml"
+      - ".github/workflows/deploy-vercel.yml"
+
+jobs:
+  deploy:
+    if: ${{ secrets.VERCEL_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Regenerate dashboard data from the pipeline
+        run: |
+          pip install -r requirements.txt
+          python src/generate_audit_logs.py
+          python src/audit_engine.py
+          python src/verify_ledger_integrity.py
+          python src/eval_copilot_benchmark.py
+          python src/build_showcase.py
+
+      - name: Build React dashboard
+        working-directory: site-react
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@master
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          project-name: bfsi-ai-risk-governance-kit
+          vercel-args: "--prod"

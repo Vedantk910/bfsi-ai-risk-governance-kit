@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+site-react/node_modules/
+site-react/dist/
+.vercel/
+*.log
+.claude/

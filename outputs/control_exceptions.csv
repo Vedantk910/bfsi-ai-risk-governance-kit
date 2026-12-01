@@ -1,0 +1,106 @@
+control_id,domain,exception_seq,detail,inherent_risk,test_status
+CTRL-01,D1 DPDP-2023 Privacy & PII Minimization,1,6 export events at or above the 300-record PII threshold,High,FAIL
+CTRL-01,D1 DPDP-2023 Privacy & PII Minimization,2,6 export events at or above the 300-record PII threshold,High,FAIL
+CTRL-01,D1 DPDP-2023 Privacy & PII Minimization,3,6 export events at or above the 300-record PII threshold,High,FAIL
+CTRL-01,D1 DPDP-2023 Privacy & PII Minimization,4,6 export events at or above the 300-record PII threshold,High,FAIL
+CTRL-01,D1 DPDP-2023 Privacy & PII Minimization,5,6 export events at or above the 300-record PII threshold,High,FAIL
+CTRL-01,D1 DPDP-2023 Privacy & PII Minimization,6,6 export events at or above the 300-record PII threshold,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,1,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,2,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,3,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,4,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,5,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,6,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,7,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,8,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,9,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,10,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,11,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,12,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,13,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-02,D1 DPDP-2023 Privacy & PII Minimization,14,14 transcripts expose unmasked Aadhaar/PAN/mobile,High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,1,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,2,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,3,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,4,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,5,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,6,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,7,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,8,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,9,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,10,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,11,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,12,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,13,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-09,D2 Access Control (RBAC) & Segregation of Duties,14,14 SoD-conflicting events (7 create+approve pairs),High,FAIL
+CTRL-10,D2 Access Control (RBAC) & Segregation of Duties,1,6 off-hours/weekend bulk PII exports (>=300 records),High,FAIL
+CTRL-10,D2 Access Control (RBAC) & Segregation of Duties,2,6 off-hours/weekend bulk PII exports (>=300 records),High,FAIL
+CTRL-10,D2 Access Control (RBAC) & Segregation of Duties,3,6 off-hours/weekend bulk PII exports (>=300 records),High,FAIL
+CTRL-10,D2 Access Control (RBAC) & Segregation of Duties,4,6 off-hours/weekend bulk PII exports (>=300 records),High,FAIL
+CTRL-10,D2 Access Control (RBAC) & Segregation of Duties,5,6 off-hours/weekend bulk PII exports (>=300 records),High,FAIL
+CTRL-10,D2 Access Control (RBAC) & Segregation of Duties,6,6 off-hours/weekend bulk PII exports (>=300 records),High,FAIL
+CTRL-11,D2 Access Control (RBAC) & Segregation of Duties,1,6 privilege escalations without approval,High,FAIL
+CTRL-11,D2 Access Control (RBAC) & Segregation of Duties,2,6 privilege escalations without approval,High,FAIL
+CTRL-11,D2 Access Control (RBAC) & Segregation of Duties,3,6 privilege escalations without approval,High,FAIL
+CTRL-11,D2 Access Control (RBAC) & Segregation of Duties,4,6 privilege escalations without approval,High,FAIL
+CTRL-11,D2 Access Control (RBAC) & Segregation of Duties,5,6 privilege escalations without approval,High,FAIL
+CTRL-11,D2 Access Control (RBAC) & Segregation of Duties,6,6 privilege escalations without approval,High,FAIL
+CTRL-14,D2 Access Control (RBAC) & Segregation of Duties,1,6 users bound to conflicting duty roles,High,FAIL
+CTRL-14,D2 Access Control (RBAC) & Segregation of Duties,2,6 users bound to conflicting duty roles,High,FAIL
+CTRL-14,D2 Access Control (RBAC) & Segregation of Duties,3,6 users bound to conflicting duty roles,High,FAIL
+CTRL-14,D2 Access Control (RBAC) & Segregation of Duties,4,6 users bound to conflicting duty roles,High,FAIL
+CTRL-14,D2 Access Control (RBAC) & Segregation of Duties,5,6 users bound to conflicting duty roles,High,FAIL
+CTRL-14,D2 Access Control (RBAC) & Segregation of Duties,6,6 users bound to conflicting duty roles,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,1,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,2,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,3,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,4,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,5,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,6,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,7,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,8,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,9,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,10,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-15,D3 GenAI Co-Pilot Grounding & HITL Controls,11,11 co-pilot citations of entities absent from source context,High,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,1,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,2,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,3,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,4,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,5,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,6,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,7,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,8,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-18,D3 GenAI Co-Pilot Grounding & HITL Controls,9,9 transcripts cite superseded policy thresholds,Medium,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,1,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,2,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,3,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,4,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,5,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,6,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,7,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,8,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,9,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,10,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,11,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,12,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,13,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,14,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,15,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-20,D3 GenAI Co-Pilot Grounding & HITL Controls,16,16 high-severity resolutions without a filed escalation,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,1,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,2,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,3,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,4,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,5,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,6,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,7,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,8,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,9,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,10,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,11,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,12,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,13,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,14,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,15,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,16,17 cases with an adverse flag but no escalation filed,High,FAIL
+CTRL-24,D4 Tamper-Evident Audit Trails & Incident Escalation,17,17 cases with an adverse flag but no escalation filed,High,FAIL

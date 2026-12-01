@@ -1,0 +1,49 @@
+# Pipeline test suite: every push and PR runs the full deterministic
+# pipeline and the 15-assertion pytest suite, and re-verifies the
+# SHA-256 ledger chain. This is what the "tests" README badge reports.
+#
+# INSTALL: copy to .github/workflows/tests.yml
+#         cp ci/tests.yml .github/workflows/tests.yml
+# (Requires a GitHub token/SSH key with the `workflow` scope to commit
+#  .github/ changes - the machine that built this repo's PAT did not
+#  have it, so the file ships here instead.)
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline end-to-end
+        run: |
+          python src/generate_audit_logs.py
+          python src/audit_engine.py
+          python src/verify_ledger_integrity.py
+          python src/eval_copilot_benchmark.py
+          python src/build_rcm_workbook.py
+          python src/build_gap_report_pdf.py
+          python src/build_showcase.py
+
+      - name: Run pytest suite
+        run: python -m pytest tests/test_pipeline.py -v
+
+      - name: Build React dashboard
+        working-directory: site-react
+        run: |
+          npm ci
+          npm run build
