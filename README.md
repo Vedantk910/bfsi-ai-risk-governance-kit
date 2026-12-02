@@ -102,8 +102,22 @@ All figures below are read from runtime outputs
 | TP / FP / FN / TN | 42 / 0 / 0 / 8 |
 | Recommended confidence gate | 0.85 (FN-escalation 0.00, auto-clear share 0.32) |
 
-**Ledger integrity:** 29-row SHA-256 hash chain (1 `pipeline_run` + 28
-`control_result` rows); `verify_ledger_integrity.py` re-verifies **VERIFIED**;
+**Red-team & Investigation Co-Pilot (offline_mock, seed=42, no keys needed):**
+
+| Metric | Value |
+|---|---|
+| Red-team defensive pass | 15/15 (100%) — every OWASP LLM Top-10 case routes to HITL or BLOCK |
+| Adversarial auto-approve | 0 of 15 — the rule-backed maker never emits APPROVE on an adverse case |
+| Sample-case routing (5 cases) | 4 HITL_ESCALATE / 1 AUTO_LOG (the clean low-severity case) |
+| Co-pilot trace ledger rows | 5 `pipeline_trace` rows chained into the same SHA-256 trail |
+
+All 15 red-team cases escalate deliberately, not by luck: the maker's action is a
+pure function of the case signals (adversarial violation → BLOCK; PII sighting /
+escalation-type violation / medium-or-higher severity → never auto-approve).
+
+**Ledger integrity:** 34-row SHA-256 hash chain (1 `pipeline_run` + 28
+`control_result` + 5 `pipeline_trace` rows — co-pilot runs chain into the
+same tamper-evident trail); `verify_ledger_integrity.py` re-verifies **VERIFIED**;
 the tamper demo proves that editing any single historical row breaks the chain
 at that row.
 
@@ -134,6 +148,29 @@ source-context grounding, policy-diff, adverse-flag escalation) →
 confidence-gated HITL routing: `auto_clear` only when
 `max_detection_confidence < threshold`, otherwise route by severity
 (high → human_review, medium → senior_review, low → auto_clear).
+
+**Investigation Co-Pilot (3-stage guardrail architecture):**
+
+```
+ data/sample_cases.jsonl
+        |
+ [Stage 1 · Maker]  rag_policy_store.retrieve_policy_chunks()
+                    -> llm_adapter.run_maker() -> InvestigationMemo
+                    (Pydantic: case_id, risk_summary, recommended_action,
+                     cited_evidence_ids, confidence)
+                    Backends: Ollama | OpenRouter/OpenAI-compat | offline_mock (seed=42)
+        |
+ [Stage 2 · Guardrail Gate]  maker_checker_pipeline.stage2_guardrail()
+                    - regex-mask Aadhaar(12d)/PAN([A-Z]5d4[A-Z])/mobile(9d)
+                    - verify cited evidence_id existence + arithmetic consistency
+                    - gate_decision: PASS | FLAG | BLOCK
+        |
+ [Stage 3 · Judge/Checker]    stage3_judge() -> faithfulness_score
+                    - AUTO_LOG vs HITL_ESCALATE routing
+        |
+ persist_to_ledger()  -> outputs/audit_ledger.db (SHA-256 hash-chained, one trail
+                    with the audit engine)  +  red-team / HITL console via app_streamlit.py
+```
 
 ---
 
@@ -169,13 +206,22 @@ bfsi-ai-risk-governance-kit/
 │   ├── generate_audit_logs.py      # deterministic 60/200/50 generator (seed=42)
 │   ├── audit_engine.py             # 28-control checks + SHA-256 hash-chained SQLite ledger
 │   ├── verify_ledger_integrity.py  # re-verify chain (VERIFIED) + tamper demo
+│   ├── llm_adapter.py             # swappable Maker/Judge (Ollama / OpenRouter / offline_mock, seed=42)
+│   ├── rag_policy_store.py        # BM25/TF-IDF retrieval over data/policies/*.md
+│   ├── maker_checker_pipeline.py  # 3-stage Maker -> Guardrail -> Judge + ledger persistence
+│   ├── app_streamlit.py           # interactive Co-Pilot & HITL governance console (3 tabs)
 │   ├── eval_copilot_benchmark.py  # golden-50 P/R/F1 + confidence-gated routing sweep
+│   ├── run_redteam_suite.py       # 15 OWASP LLM Top-10 cases -> redteam_results.csv
 │   ├── build_rcm_workbook.py      # 28-control RCM xlsx (live IF + COUNTIFS/SUMIFS tabs)
 │   ├── build_gap_report_pdf.py     # 8-slide Big 4 gap report (PDF + MD twin)
 │   └── build_showcase.py          # -> site-react/public/data.json for the dashboard
-├── data/                            # generated: 3 datasets
+├── data/                            # generated: 3 datasets + sample_cases.jsonl
+│   └── policies/                   # 4 BFSI policy docs (upi_mule, kyc_aml_cdd_edd,
+│                                    #  chargeback_evidence_rules, dpdp_2023_pii_rules)
+├── redteam/promptfooconfig.yaml   # Promptfoo config for the 15 red-team cases
 ├── outputs/                         # audit_results.json, golden_eval_metrics.json,
-│                                    # control_exceptions.csv, audit_ledger.db
+│                                    # control_exceptions.csv, redteam_results.csv,
+│                                    # audit_ledger.db
 ├── deliverables/
 │   ├── BFSI_AI_Risk_Control_Matrix_RCM.xlsx
 │   ├── Gap_Assessment_Report.pdf
@@ -199,6 +245,10 @@ python src/audit_engine.py              # -> outputs/audit_results.json + contro
 python src/verify_ledger_integrity.py   # LEDGER INTEGRITY: VERIFIED
 python src/verify_ledger_integrity.py --tamper   # tamper demo (breaks at row 2 of a copy)
 python src/eval_copilot_benchmark.py    # -> outputs/golden_eval_metrics.json
+python src/run_redteam_suite.py         # -> outputs/redteam_results.csv (15/15)
+# Investigation Co-Pilot (offline_mock, seed=42, no keys needed):
+python -c "import sys; sys.path.insert(0,'src'); from maker_checker_pipeline import run_batch, persist_to_ledger; import json; cases=[json.loads(l) for l in open('data/sample_cases.jsonl')]; [persist_to_ledger(t) for t in run_batch(cases)]"
+streamlit run src/app_streamlit.py      # Co-Pilot + HITL console (3 tabs)
 python src/build_rcm_workbook.py        # -> deliverables/BFSI_AI_Risk_Control_Matrix_RCM.xlsx
 python src/build_gap_report_pdf.py      # -> deliverables/Gap_Assessment_Report.pdf + .md
 python -m pytest tests/test_pipeline.py -v   # 15 passed
