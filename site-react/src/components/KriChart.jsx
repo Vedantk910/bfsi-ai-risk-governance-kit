@@ -1,43 +1,45 @@
-const C = { acc: '#c8623d', co: '#b03a2a', mut: '#8a8073' }
-
 export default function KriChart({ D }) {
   const pts = D.kri.daily
-  const W = 560, H = 240, P = 16
+  const W = 560, H = 232, L = 34, R = 14, T = 14, B = 22
   const gs = pts.map(p => p.g), ms = pts.map(p => p.m)
   const hi = Math.max(...gs), iHi = gs.indexOf(hi)
-  const lo = Math.min(...ms) * 0.85 || 0
-  const range = (hi - lo) || 1
-  const X = i => P + (W - 2 * P) * i / (pts.length - 1)
-  const Y = v => H - P - (H - 2 * P) * ((v - lo) / range)
+  const yHi = hi * 1.12
+  const X = i => L + (W - L - R) * i / (pts.length - 1)
+  const Y = v => T + (H - T - B) * (1 - v / yHi)
   const line = a => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')
-  const area = `${line(gs)}L${X(pts.length - 1).toFixed(1)},${H - P} L${X(0).toFixed(1)},${H - P} Z`
+  const ticks = [0, 5, 10, 15].filter(t => t <= yHi)
   const avg = Math.round(gs.reduce((a, b) => a + b, 0) / gs.length)
-
+  const xLab = (i, label) => (
+    <text key={i} className="axis" x={X(i)} y={H - 4}
+      textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{label}</text>
+  )
   return (
-    <article className="card s8">
-      <header>
-        <span className="ttl">Control-exception KRI - run-rate (derived, 30-day)</span>
-        <span className="chip c">avg {avg} · peak {hi}</span>
-      </header>
-      <svg className="big" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="exception run-rate">
-        <defs>
-          <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={C.acc} stopOpacity=".5" />
-            <stop offset="1" stopColor={C.acc} stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={area} fill="url(#ag)" />
-        <path d={line(ms)} stroke={C.mut} strokeWidth="1.6"
-          strokeDasharray="4 4" fill="none" opacity=".9" />
-        <path d={line(gs)} stroke={C.acc} strokeWidth="2.4" fill="none"
-          style={{ filter: 'drop-shadow(0 2px 4px rgba(200,98,61,.35))' }} />
-        <circle cx={X(iHi).toFixed(1)} cy={Y(hi).toFixed(1)} r="4" fill={C.co} />
-        <text x={P} y={H - 2} fill={C.mut} fontSize="10">day 1</text>
-        <text x={W - P} y={H - 2} textAnchor="end" fill={C.mut} fontSize="10">day {pts.length}</text>
+    <article className="card c7">
+      <div className="ch">
+        <h3>Control-Exception KRI · 30-Day Run Rate</h3>
+        <span className="aux">avg {avg} · peak {hi}</span>
+      </div>
+      <svg className="chart" viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`daily exception run-rate over 30 days, peak ${hi} on day ${iHi + 1}, 7-day moving average alongside`}>
+        {ticks.map(t => (
+          <g key={t}>
+            <line className="gridline" x1={L} x2={W - R} y1={Y(t)} y2={Y(t)} />
+            <text className="axis" x={L - 8} y={Y(t) + 3} textAnchor="end">{t}</text>
+          </g>
+        ))}
+        <path className="l-m" d={line(ms)} />
+        <path className="l-g" d={line(gs)} />
+        <circle className="dot-pk" cx={X(iHi)} cy={Y(hi)} r="3.5" />
+        <text className="axis pk" x={X(iHi)} y={Y(hi) - 9} textAnchor="middle">{hi}</text>
+        {xLab(0, 'day 1')}
+        {xLab(9, '10')}
+        {xLab(19, '20')}
+        {xLab(pts.length - 1, 'day 30')}
       </svg>
-      <div style={{ display: 'flex', gap: 18, marginTop: 8, fontSize: 11.5, color: 'var(--sub)' }}>
-        <span><i style={{ display: 'inline-block', width: 10, height: 3, background: '#c8623d', borderRadius: 2, verticalAlign: 'middle' }} /> exception run-rate (derived)</span>
-        <span><i style={{ display: 'inline-block', width: 10, height: 3, background: '#8e8e93', borderRadius: 2, verticalAlign: 'middle' }} /> 7-day moving avg</span>
+      <div className="legend">
+        <span><i style={{ background: 'var(--rust)' }}></i>exception run-rate (derived)</span>
+        <span><i className="dash"></i>7-day moving average</span>
       </div>
     </article>
   )

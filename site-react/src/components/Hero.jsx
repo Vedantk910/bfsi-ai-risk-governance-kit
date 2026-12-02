@@ -1,37 +1,44 @@
+import LedgerChain from './LedgerChain.jsx'
+
 export default function Hero({ D }) {
   const c = D.controls
-  const tiles = [
-    { n: c.total, s: '', lab: 'controls across 4 domains',
-      chip: `${c.fail} auto FAIL · ${c.manual} MANUAL`, cls: 'b' },
-    { n: c.exceptions, s: '', lab: 'exception events (auto-tested)',
-      chip: 'from audit_results.json', cls: 'c' },
-    { n: D.golden.case_level.f1, s: '', lab: 'golden-set F1 (n=50)',
-      chip: `gate ${D.golden.recommended} · ${D.golden.case_level.tn} clean`, cls: 'g' },
-    { n: D.ledger.rows, s: '', lab: 'hash-chained ledger rows',
-      chip: D.ledger.status, cls: 'a' },
+  const f1 = D.golden.case_level.f1.toFixed(2)
+  const cells = [
+    { n: c.total, k: 'controls in scope',
+      sub: `${c.pass} pass · ${c.manual} manual`, tag: { t: `${c.fail} failing`, cls: 'bad' } },
+    { n: c.exceptions, k: 'exception events',
+      sub: `across ${c.fail} failing controls` },
+    { n: f1, k: 'golden-set F1',
+      sub: `n=${D.golden.n} · gate ${D.golden.recommended}` },
+    { n: D.ledger.rows, k: 'hash-chained rows',
+      sub: 'audit engine + co-pilot traces', tag: { t: D.ledger.status, cls: 'ok' } },
   ]
   return (
-    <section className="card hero">
-      <div className="kicker">PORTFOLIO CASE STUDY - GENAI CO-PILOT GOVERNANCE</div>
-      <h1>
-        A control environment for GenAI co-pilots that is
-        <span className="grad"> auditable in the same run.</span>
+    <div className="masthead">
+      <div className="eyebrow reveal" style={{ transitionDelay: '0ms' }}>
+        portfolio 01 · genai co-pilot governance · bfsi
+      </div>
+      <h1 className="reveal" style={{ transitionDelay: '70ms' }}>
+        A control environment for GenAI co-pilots that audits itself in the same run
       </h1>
-      <p className="sub">
-        28 controls across DPDP-2023 privacy, RBAC &amp; SoD, GenAI
-        grounding/HITL, and tamper-evident audit trails - deterministic,
-        seed-42, pytest-verified. Every figure on this page loads live
-        from the pipeline outputs; nothing is hand-typed.
+      <p className="sub reveal" style={{ transitionDelay: '150ms' }}>
+        28 controls across DPDP-2023 privacy, access &amp; SoD, GenAI grounding
+        and human-in-the-loop routing, and tamper-evident audit trails —
+        deterministic at seed&nbsp;42, pytest-verified, hash-chained. Every
+        figure on this page loads live from the pipeline outputs; nothing is
+        hand-typed.
       </p>
-      <div className="kpis">
-        {tiles.map((t, i) => (
-          <div className="kpi" key={i}>
-            <div className="n">{t.n}<small>{t.s}</small></div>
-            <div className="lab">{t.lab}</div>
-            <span className={`chip ${t.cls}`}>{t.chip}</span>
+      <LedgerChain ledger={D.ledger} delay={240} />
+      <div className="rail reveal" style={{ transitionDelay: '320ms' }}>
+        {cells.map((t, i) => (
+          <div className="cell" key={i}>
+            <div className="n num">{t.n}</div>
+            <div className="k">{t.k}</div>
+            <div className="s">{t.sub}</div>
+            {t.tag && <span className={`tag ${t.cls}`}><i aria-hidden="true"></i>{t.tag.t}</span>}
           </div>
         ))}
       </div>
-    </section>
+    </div>
   )
 }

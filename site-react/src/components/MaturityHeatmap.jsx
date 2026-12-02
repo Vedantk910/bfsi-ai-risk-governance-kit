@@ -1,15 +1,20 @@
-const COL = { 1: '#b03a2a', 2: '#d98a3d', 3: '#c98a4b', 4: '#8a9a5b', 5: '#5f8b5b' }
+const band = v => (v <= 2 ? 'lo' : v === 3 ? 'mid' : 'hi')
 
-export default function MaturityHeatmap({ D }) {
-  const items = Object.entries(D.controls.maturity).map(([k, v]) => ({
-    label: k, short: k.split(' ', 1)[0], sub: k.split(' ', 2)[1] || '', v }))
+export default function MaturityMeters({ D }) {
+  const items = Object.entries(D.controls.maturity).map(([k, v]) => {
+    const sp = k.indexOf(' ')
+    return { code: k.slice(0, sp), name: k.slice(sp + 1), v }
+  })
   return (
     <div className="mat">
-      {items.map((m, i) => (
-        <div className="mtile" key={i}>
-          <div className="n" style={{ color: COL[m.v] }}>{m.v}<small style={{ fontSize: 13, color: 'var(--sub)', fontWeight: 600 }}> /5</small></div>
-          <div className="l">{m.short} · {m.sub}</div>
-          <div className="bar"><i style={{ width: `${m.v * 20}%`, background: COL[m.v] }} /></div>
+      {items.map(m => (
+        <div className="mrow" key={m.code}>
+          <div className="lab"><b>{m.code}</b>{m.name}</div>
+          <div className={`seg ${band(m.v)}`} role="img"
+            aria-label={`${m.code} maturity: ${m.v} out of 5`}>
+            {[1, 2, 3, 4, 5].map(i => <i key={i} className={i <= m.v ? 'on' : ''} />)}
+          </div>
+          <div className="sc num">{m.v}<span>/5</span></div>
         </div>
       ))}
     </div>
